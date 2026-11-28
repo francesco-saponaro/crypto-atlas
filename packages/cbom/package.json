@@ -1,0 +1,11 @@
+{
+  "name": "@crypto-atlas/cbom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The shared data shapes: endpoints, certificates and the CBOM format every sensor produces.",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

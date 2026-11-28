@@ -1,0 +1,11 @@
+{
+  "name": "@crypto-atlas/api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The API: takes CBOM uploads, correlates them and stores the inventory.",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@crypto-atlas/web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The web app: the inventory, findings and readiness per application.",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

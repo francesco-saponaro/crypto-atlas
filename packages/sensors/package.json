@@ -1,0 +1,11 @@
+{
+  "name": "@crypto-atlas/sensors",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The sensors: the TLS probe and the Nmap parser.",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

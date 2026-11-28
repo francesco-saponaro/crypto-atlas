@@ -1,0 +1,19 @@
+{
+  "name": "crypto-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A cryptographic inventory: sensors, CBOM ingestion, correlation and a post-quantum readiness policy engine.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
+  }
+}
