@@ -1,0 +1,36 @@
+name: CI                                   # The name shown on GitHub next to the green tick or red cross
+
+on:                                        # When this workflow runs:
+  push:
+    branches: [main]                       # every push to main, so main is always checked
+  pull_request:                            # every pull request, so a change is checked before it can be merged
+
+permissions:
+  contents: read                           # Guardrail: the job can only read the code. Pull requests run here too, so code
+                                           # from a pull request can't push, delete or change anything in the repo
+
+concurrency:
+  group: ci-${{ github.ref }}              # One run per branch at a time
+  cancel-in-progress: true                 # A new push cancels the old run, so you never wait for an outdated result
+
+jobs:
+  check:                                   # The job's name; it is also the name of the required check that blocks a merge
+    runs-on: ubuntu-latest                 # A fresh Linux computer from GitHub, empty every time, so nothing from a laptop leaks in
+    timeout-minutes: 10                    # Guardrail: a stuck run is stopped instead of running for hours
+    steps:
+      - uses: actions/checkout@v4          # 1. Download the repo onto that computer
+
+      - uses: pnpm/action-setup@v4         # 2. Install pnpm, at the version written in "packageManager" in package.json,
+                                           #    so CI and your laptop use exactly the same pnpm
+
+      - uses: actions/setup-node@v4        # 3. Install Node
+        with:
+          node-version: 22                 #    The same major version the project asks for in "engines"
+          cache: pnpm                      #    Keep downloaded packages between runs, so the next run is faster
+
+      - run: pnpm install --frozen-lockfile  # 4. Install exactly what pnpm-lock.yaml says. If package.json and the lockfile
+                                             #    disagree, fail instead of quietly installing different versions
+
+      - run: pnpm secrets                  # 5. Scan every file for keys and passwords, in case someone skipped the pre-commit hook
+
+      - run: pnpm check                    # 6. Lint, then typecheck, then tests. If any one fails, the job fails and the cross is red
