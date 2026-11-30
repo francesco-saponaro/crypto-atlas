@@ -5,9 +5,12 @@ import {
   endpointId,
   type Certificate,
   type Endpoint,
+  type Scope,
   type TlsVersion,
 } from "@crypto-atlas/cbom";
 import { certificateFromDer } from "./certificate-details.js";
+import { RateLimiter } from "./rate-limiter.js";
+import { assertInScope } from "./scope-check.js";
 
 // The four TLS versions the probe tests, one handshake each.
 // Left: Node's name for the version. Right: our name for it (from TlsVersionSchema).
@@ -20,7 +23,19 @@ const VERSIONS = [
 ] as const;
 
 export interface ProbeOptions {
-  timeoutMs?: number; // how long to wait for each handshake before giving up
+  scope: Scope; // REQUIRED: the list of what may be scanned. There is no way to call the probe without one
+  rateLimiter?: RateLimiter; // shared between probes in a scan, so the gap holds across all of them
+  timeoutMs?: number; // how long to wait for each handshake before giving up (100 ms to 30 s)
+  totalTimeoutMs?: number; // how long the whole probe may take, all handshakes together (100 ms to 2 min)
+}
+
+const DEFAULT_GAP_MS = 250; // the rate limit when no limiter is passed in: at most 4 connections a second
+
+// Refuse timeouts that are mistakes: zero, negative, not a whole number, or long enough to hang a scan
+function checkTimeout(name: string, value: number, max: number): void {
+  if (!Number.isInteger(value) || value < 100 || value > max) {
+    throw new Error(`${name} must be a whole number of milliseconds between 100 and ${max}`);
+  }
 }
 
 export interface ProbeResult {
@@ -117,15 +132,29 @@ function handshake(
 export async function probeEndpoint(
   host: string,
   port: number,
-  { timeoutMs = 5000 }: ProbeOptions = {},
+  {
+    scope,
+    rateLimiter = new RateLimiter(DEFAULT_GAP_MS),
+    timeoutMs = 5_000,
+    totalTimeoutMs = 30_000,
+  }: ProbeOptions,
 ): Promise<ProbeResult> {
-  const id = endpointId(host, port); // also validates host and port: throws on bad input before any network traffic
+  // Every check happens BEFORE any network traffic:
+  const id = endpointId(host, port); // 1. host and port are valid
+  assertInScope(scope, host, port); // 2. we are allowed to scan this target; throws OutOfScopeError if not
+  checkTimeout("timeoutMs", timeoutMs, 30_000); // 3. the timeouts are sensible
+  checkTimeout("totalTimeoutMs", totalTimeoutMs, 120_000);
+
   const cleanHost = id.slice(0, id.lastIndexOf(":")); // the cleaned host from the id
+  const deadline = Date.now() + totalTimeoutMs; // the whole probe must finish by this time
 
   // One handshake per version, one after another (not in parallel), so we're gentle with the server
   const handshakes: Handshake[] = [];
   for (const [nodeVersion, ourVersion] of VERSIONS) {
-    const result = await handshake(cleanHost, port, nodeVersion, ourVersion, timeoutMs);
+    await rateLimiter.wait(); // the rate limit: wait for our turn before every connection
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break; // out of time: stop trying more versions, keep what we already found
+    const result = await handshake(cleanHost, port, nodeVersion, ourVersion, Math.min(timeoutMs, remaining));
     if (result) handshakes.push(result);
   }
 
