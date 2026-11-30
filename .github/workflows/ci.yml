@@ -25,7 +25,7 @@ jobs:
 
       - uses: actions/setup-node@v4        # 3. Install Node
         with:
-          node-version: 22                 #    The same major version the project asks for in "engines"
+          node-version: 24                 #    The same major version as "engines": Node 24 ships OpenSSL 3.5, which knows post-quantum key exchange
           cache: pnpm                      #    Keep downloaded packages between runs, so the next run is faster
 
       - run: pnpm install --frozen-lockfile  # 4. Install exactly what pnpm-lock.yaml says. If package.json and the lockfile
