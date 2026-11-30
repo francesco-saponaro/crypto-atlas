@@ -4,3 +4,4 @@ export * from "./endpoint.js";
 export * from "./endpoint-id.js";
 export * from "./fingerprint.js";
 export * from "./scope.js";
+export * from "./cyclonedx.js";

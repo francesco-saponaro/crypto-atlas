@@ -4,3 +4,4 @@ export * from "./signature-algorithm.js";
 export * from "./tls-probe.js";
 export * from "./rate-limiter.js";
 export * from "./scope-check.js";
+export * from "./to-cbom.js";

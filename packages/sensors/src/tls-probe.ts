@@ -38,8 +38,16 @@ function checkTimeout(name: string, value: number, max: number): void {
   }
 }
 
+// What was agreed at one TLS version: kept per version, because a CBOM describes each version separately
+export interface AcceptedVersion {
+  version: TlsVersion;
+  cipherSuite: string;
+  keyExchangeGroup?: string;
+}
+
 export interface ProbeResult {
   endpoint: Endpoint; // what the server accepts, checked by EndpointSchema
+  accepted: AcceptedVersion[]; // the same information, version by version
   certificates: Certificate[]; // the chain it presented, each checked by CertificateSchema
   chainTrusted: boolean; // false if a browser would have refused this certificate chain
   trustError?: string; // why it isn't trusted, e.g. "self-signed certificate"
@@ -181,7 +189,14 @@ export async function probeEndpoint(
     certificateFingerprints: certificates.map((c) => c.fingerprint),
   });
 
-  const result: ProbeResult = { endpoint, certificates, chainTrusted: newest.trusted };
+  // Version by version: which cipher and key-exchange group the server picked at each one
+  const accepted = handshakes.map((h) => {
+    const entry: AcceptedVersion = { version: h.version, cipherSuite: h.cipherSuite };
+    if (h.keyExchangeGroup) entry.keyExchangeGroup = h.keyExchangeGroup;
+    return entry;
+  });
+
+  const result: ProbeResult = { endpoint, accepted, certificates, chainTrusted: newest.trusted };
   if (newest.trustError) result.trustError = newest.trustError;
   return result;
 }
