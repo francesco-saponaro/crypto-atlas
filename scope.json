@@ -1,0 +1,13 @@
+{
+  "description": "Public test servers that Crypto Atlas may scan for the demo. Nothing outside this list is ever scanned.",
+  "targets": [
+    { "host": "tls-v1-0.badssl.com", "port": 1010, "reason": "badssl.com is a public test site run for exactly this kind of testing: TLS 1.0 only" },
+    { "host": "tls-v1-1.badssl.com", "port": 1011, "reason": "badssl.com public test site: TLS 1.1 only" },
+    { "host": "tls-v1-2.badssl.com", "port": 1012, "reason": "badssl.com public test site: TLS 1.2 only" },
+    { "host": "expired.badssl.com", "port": 443, "reason": "badssl.com public test site: expired certificate" },
+    { "host": "self-signed.badssl.com", "port": 443, "reason": "badssl.com public test site: self-signed certificate" },
+    { "host": "rsa2048.badssl.com", "port": 443, "reason": "badssl.com public test site: RSA 2048 key" },
+    { "host": "ecc256.badssl.com", "port": 443, "reason": "badssl.com public test site: EC P-256 key" },
+    { "host": "pq.cloudflareresearch.com", "port": 443, "reason": "Cloudflare's public page for testing post-quantum key exchange" }
+  ]
+}

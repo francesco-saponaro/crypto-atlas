@@ -25,7 +25,7 @@ engine finds weak cryptography. `SPEC.md` is the source of truth for what is bei
 2. **Tests first.** For new behaviour or a bug fix, write the failing test first, show it failing, then make it pass.
 3. **Never switch off the checks.** No `any`, no `// @ts-ignore` or `// @ts-expect-error`, no `eslint-disable`, no
    changes to `tsconfig.base.json`, `eslint.config.js`, the pre-commit hook or `.github/workflows/` unless asked.
-4. **Never touch the scan allow-list.** Don't add hosts to it, remove it, or add a way around it. Sensors scan only
+4. **Never touch the scan allow-list (`scope.json`).** Don't add hosts to it, remove it, or add a way around it. Sensors scan only
    hosts that someone has permission to test.
 5. **All outside input goes through a zod schema.** Uploads, scanner output and query parameters are untrusted.
 6. **No secrets.** Never write keys, tokens or passwords into any file, and never commit `.env` files.
