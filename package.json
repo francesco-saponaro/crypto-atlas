@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "typecheck": "pnpm -r typecheck",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
-    "@types/node": "^22.19.1",
+    "@types/node": "^24.0.0",
     "eslint": "^10.14.0",
     "secretlint": "^14.1.0",
     "simple-git-hooks": "^2.14.0",
