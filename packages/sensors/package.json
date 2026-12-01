@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@crypto-atlas/cbom": "workspace:*"
+    "@crypto-atlas/cbom": "workspace:*",
+    "fast-xml-parser": "^5.12.1"
   }
 }

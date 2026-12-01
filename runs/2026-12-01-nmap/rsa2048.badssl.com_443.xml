@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.993 scan initiated Tue Dec  1 16:27:28 2026 as: &quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -Pn -sT -sV -&#45;script ssl-enum-ciphers,vulners -p 443 -oX runs/2026-12-01-nmap/rsa2048.badssl.com_443.xml rsa2048.badssl.com -->
+<nmaprun scanner="nmap" args="&quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -Pn -sT -sV -&#45;script ssl-enum-ciphers,vulners -p 443 -oX runs/2026-12-01-nmap/rsa2048.badssl.com_443.xml rsa2048.badssl.com" start="1796138848" startstr="Tue Dec  1 16:27:28 2026" version="7.993" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1" services="443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796138848" endtime="1796138884"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="104.154.89.105" addrtype="ipv4"/>
+<hostnames>
+<hostname name="rsa2048.badssl.com" type="user"/>
+<hostname name="105.89.154.104.bc.googleusercontent.com" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="tcpwrapped" method="probed" conf="8"/><script id="http-server-header" output="nginx/1.10.3 (Ubuntu)"><elem>nginx/1.10.3 (Ubuntu)</elem>
+</script></port>
+</ports>
+<times srtt="104000" rttvar="104000" to="520000"/>
+</host>
+<runstats><finished time="1796138884" timestr="Tue Dec  1 16:28:04 2026" summary="Nmap done at Tue Dec  1 16:28:04 2026; 1 IP address (1 host up) scanned in 35.58 seconds" elapsed="35.58" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

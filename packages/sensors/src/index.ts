@@ -5,3 +5,6 @@ export * from "./tls-probe.js";
 export * from "./rate-limiter.js";
 export * from "./scope-check.js";
 export * from "./to-cbom.js";
+export * from "./nmap-args.js";
+export * from "./nmap-parser.js";
+export * from "./sensor-result.js";
