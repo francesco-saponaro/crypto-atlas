@@ -17,7 +17,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "secrets": "secretlint \"**/*\"",
     "prepare": "simple-git-hooks",
-    "scan": "tsx packages/sensors/src/cli/scan.ts"
+    "scan": "tsx packages/sensors/src/cli/scan.ts",
+    "nmap": "tsx packages/sensors/src/cli/nmap-scan.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

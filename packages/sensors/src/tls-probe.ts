@@ -3,6 +3,7 @@ import tls from "node:tls"; // Node's built-in TLS client: no extra dependency
 import {
   EndpointSchema,
   endpointId,
+  normalizeGroup,
   type Certificate,
   type Endpoint,
   type Scope,
@@ -11,6 +12,7 @@ import {
 import { certificateFromDer } from "./certificate-details.js";
 import { RateLimiter } from "./rate-limiter.js";
 import { assertInScope } from "./scope-check.js";
+import type { SensorResult } from "./sensor-result.js";
 
 // The four TLS versions the probe tests, one handshake each.
 // Left: Node's name for the version. Right: our name for it (from TlsVersionSchema).
@@ -100,8 +102,10 @@ function handshake(
 
       const cipher = socket.getCipher(); // the cipher suite the server picked
       const keyInfo = socket.getEphemeralKeyInfo(); // the key-exchange group, e.g. X25519 or X25519MLKEM768
-      const group =
+      const rawGroup =
         keyInfo && "name" in keyInfo && typeof keyInfo.name === "string" ? keyInfo.name : undefined;
+      // One spelling per group, shared with Nmap ("prime256v1" and "secp256r1" are the same curve)
+      const group = rawGroup ? (normalizeGroup(rawGroup) ?? undefined) : undefined;
 
       // Walk the chain: the server's certificate, then the one that signed it, and so on.
       // `seen` stops the walk at the root, which points to itself, so we never loop forever.
@@ -199,4 +203,19 @@ export async function probeEndpoint(
   const result: ProbeResult = { endpoint, accepted, certificates, chainTrusted: newest.trusted };
   if (newest.trustError) result.trustError = newest.trustError;
   return result;
+}
+
+// The probe's result in the shape every sensor shares, ready for toCbom and correlation.
+export function fromProbe(result: ProbeResult): SensorResult {
+  return {
+    sensor: "tls-probe",
+    endpoint: result.endpoint,
+    versions: result.accepted.map((a) => ({
+      version: a.version,
+      cipherSuites: [a.cipherSuite], // the probe sees only the one cipher the server picked
+      keyExchangeGroups: a.keyExchangeGroup ? [a.keyExchangeGroup] : [],
+    })),
+    certificates: result.certificates,
+    chainTrusted: result.chainTrusted,
+  };
 }

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadScope } from "../scope-check.js";
 import { RateLimiter } from "../rate-limiter.js";
-import { probeEndpoint, type ProbeResult } from "../tls-probe.js";
+import { fromProbe, probeEndpoint, type ProbeResult } from "../tls-probe.js";
 import { toCbom } from "../to-cbom.js";
 
 // Output goes through process.stdout, not console.log (our lint rule): this is the command's real output
@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   }
 
   const timestamp = new Date().toISOString();
-  const cbom = toCbom(results, { serialNumber: `urn:uuid:${randomUUID()}`, timestamp });
+  const cbom = toCbom(results.map(fromProbe), { serialNumber: `urn:uuid:${randomUUID()}`, timestamp });
   mkdirSync("runs", { recursive: true });
   const file = `runs/${timestamp.slice(0, 10)}-probe.cbom.json`;
   writeFileSync(file, `${JSON.stringify(cbom, null, 2)}\n`);

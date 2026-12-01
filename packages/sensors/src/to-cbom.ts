@@ -1,16 +1,16 @@
 import { CbomSchema, type Cbom, type Certificate, type CryptoAsset, type Dependency } from "@crypto-atlas/cbom";
-import type { ProbeResult } from "./tls-probe.js";
+import type { SensorResult } from "./sensor-result.js";
 
 // Who made this CBOM, written into its metadata
-const TOOL = { type: "application", name: "crypto-atlas-tls-probe", version: "0.1.0" } as const;
+const TOOL = { type: "application", name: "crypto-atlas", version: "0.1.0" } as const;
 
 export interface CbomOptions {
   serialNumber: string; // passed in (dependency injection again), so tests get the same output every time
   timestamp: string;
 }
 
-// Turn the probe's results, for any number of endpoints, into one CycloneDX 1.6 CBOM.
-export function toCbom(results: ProbeResult[], { serialNumber, timestamp }: CbomOptions): Cbom {
+// Turn any sensor's results, for any number of endpoints, into one CycloneDX 1.6 CBOM.
+export function toCbom(results: SensorResult[], { serialNumber, timestamp }: CbomOptions): Cbom {
   // Map keyed by bom-ref: if two endpoints show the same certificate, it becomes ONE component.
   // That's the dependency map at work: one certificate, many servers.
   const components = new Map<string, CryptoAsset>();
@@ -30,30 +30,34 @@ export function toCbom(results: ProbeResult[], { serialNumber, timestamp }: Cbom
       addCertificate(certificate, components, link);
     }
 
-    // One protocol asset per TLS version the endpoint accepts, with the cipher it picked at that version
-    for (const accepted of result.accepted) {
-      const ref = `protocol:${endpointRef}:${accepted.version}`;
+    // One protocol asset per TLS version, per sensor. The sensor is in the bom-ref, so when the probe and Nmap
+    // report the same endpoint, BOTH reports are kept as evidence instead of one overwriting the other.
+    for (const seen of result.versions) {
+      const ref = `protocol:${endpointRef}:${seen.version}:${result.sensor}`;
       const properties = [
         { name: "crypto-atlas:endpoint", value: endpointRef }, // so the API can rebuild the endpoint from the CBOM
-        { name: "crypto-atlas:chainTrusted", value: String(result.chainTrusted) },
+        { name: "crypto-atlas:sensor", value: result.sensor }, // who saw it
       ];
-      if (accepted.keyExchangeGroup) {
-        // CycloneDX has no field for a TLS key-exchange group, so it goes in a property
-        properties.push({ name: "crypto-atlas:keyExchangeGroup", value: accepted.keyExchangeGroup });
+      if (result.chainTrusted !== undefined) {
+        properties.push({ name: "crypto-atlas:chainTrusted", value: String(result.chainTrusted) });
       }
+      // CycloneDX has no field for a TLS key-exchange group, so each one goes in a property
+      for (const group of seen.keyExchangeGroups) properties.push({ name: "crypto-atlas:keyExchangeGroup", value: group });
+      for (const warning of result.warnings ?? []) properties.push({ name: "crypto-atlas:warning", value: warning });
+
       components.set(ref, {
         type: "cryptographic-asset",
         "bom-ref": ref,
-        name: `${accepted.version} at ${endpointRef}`,
+        name: `${seen.version} at ${endpointRef} (${result.sensor})`,
         cryptoProperties: {
           assetType: "protocol",
           protocolProperties: {
             type: "tls",
-            version: accepted.version.replace("TLSv", "") as "1.0" | "1.1" | "1.2" | "1.3", // "TLSv1.2" -> "1.2"
-            cipherSuites: [{ name: accepted.cipherSuite }],
+            version: seen.version.replace("TLSv", "") as "1.0" | "1.1" | "1.2" | "1.3", // "TLSv1.2" -> "1.2"
+            cipherSuites: seen.cipherSuites.map((name) => ({ name })),
           },
         },
-        properties,
+        properties: properties.slice(0, 20), // the schema's limit; real reports carry far fewer
       });
       // The link: this endpoint, at this version, presents these certificates
       for (const fingerprint of endpoint.certificateFingerprints) link(ref, `certificate:${fingerprint}`);
