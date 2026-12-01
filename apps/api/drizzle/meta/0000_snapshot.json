@@ -1,0 +1,536 @@
+{
+  "id": "f7c00d83-13ba-4a9e-ad80-21a4bcb8cce3",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.application_endpoints": {
+      "name": "application_endpoints",
+      "schema": "",
+      "columns": {
+        "application_id": {
+          "name": "application_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "endpoint_id": {
+          "name": "endpoint_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "application_endpoints_application_fk": {
+          "name": "application_endpoints_application_fk",
+          "tableFrom": "application_endpoints",
+          "tableTo": "applications",
+          "columnsFrom": [
+            "application_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "application_endpoints_endpoint_fk": {
+          "name": "application_endpoints_endpoint_fk",
+          "tableFrom": "application_endpoints",
+          "tableTo": "endpoints",
+          "columnsFrom": [
+            "endpoint_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "application_endpoints_pk": {
+          "name": "application_endpoints_pk",
+          "columns": [
+            "application_id",
+            "endpoint_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.applications": {
+      "name": "applications",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "applications_name_unique": {
+          "name": "applications_name_unique",
+          "columns": [
+            {
+              "expression": "lower(\"name\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "applications_name_length": {
+          "name": "applications_name_length",
+          "value": "char_length(\"applications\".\"name\") between 1 and 100"
+        },
+        "applications_name_trimmed": {
+          "name": "applications_name_trimmed",
+          "value": "\"applications\".\"name\" = btrim(\"applications\".\"name\")"
+        },
+        "applications_description_length": {
+          "name": "applications_description_length",
+          "value": "\"applications\".\"description\" is null or char_length(\"applications\".\"description\") <= 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.certificates": {
+      "name": "certificates",
+      "schema": "",
+      "columns": {
+        "fingerprint": {
+          "name": "fingerprint",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "subject": {
+          "name": "subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_type": {
+          "name": "key_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_size": {
+          "name": "key_size",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "signature_algorithm": {
+          "name": "signature_algorithm",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "not_after": {
+          "name": "not_after",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "certificates_fingerprint_format": {
+          "name": "certificates_fingerprint_format",
+          "value": "\"certificates\".\"fingerprint\" ~ '^[0-9a-f]{64}$'"
+        },
+        "certificates_subject_length": {
+          "name": "certificates_subject_length",
+          "value": "char_length(\"certificates\".\"subject\") between 1 and 1024"
+        },
+        "certificates_key_type": {
+          "name": "certificates_key_type",
+          "value": "key_type in ('RSA', 'EC', 'Ed25519')"
+        },
+        "certificates_key_size_range": {
+          "name": "certificates_key_size_range",
+          "value": "\"certificates\".\"key_size\" between 1 and 16384"
+        },
+        "certificates_signature_algorithm_length": {
+          "name": "certificates_signature_algorithm_length",
+          "value": "char_length(\"certificates\".\"signature_algorithm\") between 1 and 128"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.endpoint_certificates": {
+      "name": "endpoint_certificates",
+      "schema": "",
+      "columns": {
+        "endpoint_id": {
+          "name": "endpoint_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "certificate_fingerprint": {
+          "name": "certificate_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "endpoint_certificates_endpoint_fk": {
+          "name": "endpoint_certificates_endpoint_fk",
+          "tableFrom": "endpoint_certificates",
+          "tableTo": "endpoints",
+          "columnsFrom": [
+            "endpoint_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "endpoint_certificates_certificate_fk": {
+          "name": "endpoint_certificates_certificate_fk",
+          "tableFrom": "endpoint_certificates",
+          "tableTo": "certificates",
+          "columnsFrom": [
+            "certificate_fingerprint"
+          ],
+          "columnsTo": [
+            "fingerprint"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "endpoint_certificates_source_fk": {
+          "name": "endpoint_certificates_source_fk",
+          "tableFrom": "endpoint_certificates",
+          "tableTo": "sources",
+          "columnsFrom": [
+            "source_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "endpoint_certificates_pk": {
+          "name": "endpoint_certificates_pk",
+          "columns": [
+            "endpoint_id",
+            "certificate_fingerprint",
+            "source_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.endpoint_observations": {
+      "name": "endpoint_observations",
+      "schema": "",
+      "columns": {
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "endpoint_id": {
+          "name": "endpoint_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sensor": {
+          "name": "sensor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tls_versions": {
+          "name": "tls_versions",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cipher_suites": {
+          "name": "cipher_suites",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
+        },
+        "key_exchange_groups": {
+          "name": "key_exchange_groups",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
+        },
+        "chain_trusted": {
+          "name": "chain_trusted",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "endpoint_observations_source_fk": {
+          "name": "endpoint_observations_source_fk",
+          "tableFrom": "endpoint_observations",
+          "tableTo": "sources",
+          "columnsFrom": [
+            "source_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "endpoint_observations_endpoint_fk": {
+          "name": "endpoint_observations_endpoint_fk",
+          "tableFrom": "endpoint_observations",
+          "tableTo": "endpoints",
+          "columnsFrom": [
+            "endpoint_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "endpoint_observations_pk": {
+          "name": "endpoint_observations_pk",
+          "columns": [
+            "source_id",
+            "endpoint_id",
+            "sensor"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "endpoint_observations_sensor": {
+          "name": "endpoint_observations_sensor",
+          "value": "sensor in ('tls-probe', 'nmap')"
+        },
+        "endpoint_observations_tls_versions": {
+          "name": "endpoint_observations_tls_versions",
+          "value": "cardinality(tls_versions) between 1 and 5 and tls_versions <@ array['SSLv3', 'TLSv1.0', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3']::text[]"
+        },
+        "endpoint_observations_cipher_suites_limit": {
+          "name": "endpoint_observations_cipher_suites_limit",
+          "value": "cardinality(\"endpoint_observations\".\"cipher_suites\") <= 200"
+        },
+        "endpoint_observations_groups_limit": {
+          "name": "endpoint_observations_groups_limit",
+          "value": "cardinality(\"endpoint_observations\".\"key_exchange_groups\") <= 50"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.endpoints": {
+      "name": "endpoints",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "host": {
+          "name": "host",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "port": {
+          "name": "port",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_seen_at": {
+          "name": "first_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "endpoints_port_range": {
+          "name": "endpoints_port_range",
+          "value": "\"endpoints\".\"port\" between 1 and 65535"
+        },
+        "endpoints_host_length": {
+          "name": "endpoints_host_length",
+          "value": "char_length(\"endpoints\".\"host\") between 1 and 253"
+        },
+        "endpoints_host_clean": {
+          "name": "endpoints_host_clean",
+          "value": "\"endpoints\".\"host\" = lower(\"endpoints\".\"host\") and \"endpoints\".\"host\" !~ '\\s' and \"endpoints\".\"host\" !~ '\\.$'"
+        },
+        "endpoints_id_is_host_port": {
+          "name": "endpoints_id_is_host_port",
+          "value": "\"endpoints\".\"id\" = \"endpoints\".\"host\" || ':' || \"endpoints\".\"port\"::text"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sources": {
+      "name": "sources",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "serial_number": {
+          "name": "serial_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tool_name": {
+          "name": "tool_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scanned_at": {
+          "name": "scanned_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "imported_at": {
+          "name": "imported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "sources_serial_number_unique": {
+          "name": "sources_serial_number_unique",
+          "columns": [
+            {
+              "expression": "serial_number",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "sources_serial_number_format": {
+          "name": "sources_serial_number_format",
+          "value": "\"sources\".\"serial_number\" ~ '^urn:uuid:[0-9a-f-]{36}$'"
+        },
+        "sources_tool_name_length": {
+          "name": "sources_tool_name_length",
+          "value": "char_length(\"sources\".\"tool_name\") between 1 and 100"
+        },
+        "sources_scanned_before_import": {
+          "name": "sources_scanned_before_import",
+          "value": "\"sources\".\"scanned_at\" <= \"sources\".\"imported_at\" + interval '1 hour'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
