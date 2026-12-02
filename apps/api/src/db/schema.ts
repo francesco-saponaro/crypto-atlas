@@ -6,7 +6,9 @@
 // Every constraint has a name, so an error says exactly which rule was broken.
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
+  jsonb,
   check,
   foreignKey,
   integer,
@@ -17,7 +19,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { KEY_TYPES, SENSORS, TLS_VERSIONS, sqlList } from "./allowed-values.js";
+import { AUDIT_OUTCOMES, KEY_TYPES, SENSORS, TLS_VERSIONS, sqlList } from "./allowed-values.js";
 
 // Timestamps always carry a time zone, so "when" means the same thing on every machine
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -159,5 +161,27 @@ export const applicationEndpoints = pgTable(
     foreignKey({ name: "application_endpoints_application_fk", columns: [t.applicationId], foreignColumns: [applications.id] }).onDelete("cascade"),
     // ...but an endpoint that belongs to an application can't be deleted by mistake
     foreignKey({ name: "application_endpoints_endpoint_fk", columns: [t.endpointId], foreignColumns: [endpoints.id] }).onDelete("restrict"),
+  ],
+);
+
+// ── audit_log: one row for every upload attempt, accepted or refused ──────────
+// Who-did-what history. It is append-only: a trigger in the migration 0002_audit_log_append_only.sql
+// refuses every UPDATE and DELETE, so nobody (and no bug) can rewrite what happened.
+// It never stores the uploaded content itself, only what happened and why.
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(), // 1, 2, 3...: order is kept
+    at: at("at").notNull().defaultNow(),
+    action: text("action").notNull(), // what was attempted, e.g. "cbom.upload"
+    outcome: text("outcome").notNull(), // how it ended
+    serialNumber: text("serial_number"), // which CBOM, when we got far enough to know
+    details: jsonb("details").notNull().default(sql`'{}'::jsonb`), // counts, or the reason it was refused
+  },
+  (t) => [
+    check("audit_log_action", sql`${t.action} in ('cbom.upload')`),
+    check("audit_log_outcome", sql.raw(`outcome in (${sqlList(AUDIT_OUTCOMES)})`)),
+    check("audit_log_serial_number_length", sql`${t.serialNumber} is null or char_length(${t.serialNumber}) <= 100`),
+    check("audit_log_details_size", sql`octet_length(${t.details}::text) <= 2000`), // a reason, not a dump
   ],
 );
