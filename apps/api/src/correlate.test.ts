@@ -93,4 +93,22 @@ describe("correlate", () => {
     const links: LinkRow[] = [{ endpointId: "ecc256.badssl.com:443", certificateFingerprint: FP, sourceId: "old" }];
     expect(correlate([old, now], links, [cert])[0]?.certificates).toEqual([]);
   });
+
+  it("raises no flag when the sensors agree", () => {
+    const probe = report("tls-probe", "s1", 30, { tlsVersions: ["TLSv1.2", "TLSv1.3"] });
+    const nmap = report("nmap", "s2", 30, { tlsVersions: ["TLSv1.3", "TLSv1.2"] }); // same versions, other order
+    const [server] = correlate([probe, nmap], [], []);
+    expect(server?.disagreements).toEqual([]);
+    expect(server?.tlsVersions.every((f) => f.seenBy.length === 2)).toBe(true); // both confirmed every version
+  });
+
+  it("flags a disagreement on trust too, and still judges by the weakest", () => {
+    // Today only the probe checks trust; a future sensor that also does (say, a certificate manager) could disagree
+    const probe = report("tls-probe", "s1", 30, { chainTrusted: true });
+    const other = report("cert-manager", "s2", 30, { chainTrusted: false });
+    const [server] = correlate([probe, other], [], []);
+    expect(server?.chainTrusted).toBe(false);
+    expect(server?.disagreements).toEqual([{ field: "chainTrusted", bySensor: { "cert-manager": ["false"], "tls-probe": ["true"] } }]);
+  });
 });
+
