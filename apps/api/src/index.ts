@@ -1,2 +1,4 @@
+export * from "./app.js";
+export * from "./cbom-to-rows.js";
 export * from "./db/client.js";
 export * as schema from "./db/schema.js";

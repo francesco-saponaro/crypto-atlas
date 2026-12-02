@@ -12,9 +12,12 @@
   "dependencies": {
     "@crypto-atlas/cbom": "workspace:*",
     "@electric-sql/pglite": "^0.6.1",
-    "drizzle-orm": "^0.45.4"
+    "@hono/node-server": "^2.1.11",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23"
   },
   "devDependencies": {
+    "@crypto-atlas/sensors": "workspace:*",
     "drizzle-kit": "^0.31.11"
   }
 }
