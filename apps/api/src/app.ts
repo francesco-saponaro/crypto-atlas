@@ -14,6 +14,7 @@ import { audit } from "./audit.js";
 import { UnreadableCbomError, cbomToRows } from "./cbom-to-rows.js";
 import { databaseRule } from "./db-errors.js";
 import { importRows } from "./import-cbom.js";
+import { loadInventory } from "./inventory.js";
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB: a 5,000-component CBOM is well under this
 
@@ -75,6 +76,17 @@ export function createApp(db: Database) {
       }
     },
   );
+
+  // The correlated inventory: one record per server, built from every sensor's latest report
+  app.get("/api/endpoints", async (c) => c.json({ endpoints: await loadInventory(db) }));
+
+  // One server, by its id, e.g. /api/endpoints/shop.example.com:443
+  app.get("/api/endpoints/:id", async (c) => {
+    const id = c.req.param("id");
+    if (id.length > 260) return c.json({ error: "not-found" }, 404); // longer than any host:port can be
+    const found = (await loadInventory(db)).find((e) => e.id === id);
+    return found ? c.json(found) : c.json({ error: "not-found" }, 404);
+  });
 
   // A crash answers a plain 500: no stack trace, no database message, nothing an attacker can learn from
   app.onError((_error, c) => c.json({ error: "internal" }, 500));

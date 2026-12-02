@@ -188,3 +188,46 @@ describe("the audit log", () => {
     await expect(client.query("delete from audit_log")).rejects.toThrow("audit_log is append-only");
   });
 });
+
+describe("GET /api/endpoints (correlation through the API)", () => {
+  it("shows the real ecc256 disagreement: the probe's report plus Nmap's real 1 Dec scan", async () => {
+    // The probe's 30 Nov result for ecc256: TLS 1.0, 1.1 and 1.2
+    const probe: SensorResult = {
+      sensor: "tls-probe",
+      endpoint: {
+        host: "ecc256.badssl.com",
+        port: 443,
+        tlsVersions: ["TLSv1.0", "TLSv1.1", "TLSv1.2"],
+        cipherSuites: ["ECDHE-ECDSA-AES128-GCM-SHA256"],
+        keyExchangeGroups: ["X25519"],
+        certificateFingerprints: [],
+      },
+      versions: (["TLSv1.0", "TLSv1.1", "TLSv1.2"] as const).map((version) => ({
+        version,
+        cipherSuites: ["ECDHE-ECDSA-AES128-GCM-SHA256"],
+        keyExchangeGroups: ["X25519"],
+      })),
+      certificates: [],
+      chainTrusted: true,
+    };
+    await upload(toCbom([probe], { serialNumber: serial(30), timestamp: "2026-11-30T10:00:00.000Z" }));
+    // Nmap's real report, which only saw TLS 1.1
+    const xml = readFileSync(new URL("../../../packages/sensors/test-fixtures/nmap/ecc256.badssl.com_443.xml", import.meta.url), "utf8");
+    const nmap = parseNmapXml(xml).flatMap((r) => (r.status === "ok" ? [r.result] : []));
+    await upload(toCbom(nmap, { serialNumber: serial(31), timestamp: "2026-12-01T10:00:00.000Z" }));
+
+    const res = await app.request("/api/endpoints/ecc256.badssl.com:443");
+    expect(res.status).toBe(200);
+    const server = await res.json();
+    expect(server.tlsVersions.map((f: { value: string }) => f.value)).toEqual(["TLSv1.0", "TLSv1.1", "TLSv1.2"]);
+    expect(server.reports.map((r: { sensor: string }) => r.sensor)).toEqual(["nmap", "tls-probe"]);
+    expect(server.disagreements[0].bySensor.nmap).toEqual(["TLSv1.1"]);
+
+    const all = await (await app.request("/api/endpoints")).json();
+    expect(all.endpoints).toHaveLength(1);
+  });
+
+  it("answers 404 for a server it has never seen", async () => {
+    expect((await app.request("/api/endpoints/nowhere.example.com:443")).status).toBe(404);
+  });
+});
