@@ -1,6 +1,6 @@
 // Turns a CBOM (already checked by zod) into the rows our tables hold.
 // Pure: no database, no network. Easy to test, and the database code stays short.
-import { KeyTypeSchema, endpointId, type Cbom, type CryptoAsset } from "@crypto-atlas/cbom";
+import { KeyTypeSchema, endpointId, normalizeGroup, type Cbom, type CryptoAsset } from "@crypto-atlas/cbom";
 
 // The CBOM passed zod, but its contents don't fit together (a missing hash, a ref to nowhere...)
 export class UnreadableCbomError extends Error {}
@@ -97,7 +97,9 @@ export function cbomToRows(cbom: Cbom): ImportRows {
     const protocol = asset.cryptoProperties.protocolProperties;
     row.tlsVersions = [...new Set([...row.tlsVersions, `TLSv${protocol.version}`])];
     row.cipherSuites = [...new Set([...row.cipherSuites, ...protocol.cipherSuites.map((c) => c.name)])];
-    row.keyExchangeGroups = [...new Set([...row.keyExchangeGroups, ...properties(asset, "crypto-atlas:keyExchangeGroup")])];
+    // Normalised again on the way in, so a CBOM from any tool ("prime256v1", "secp256r1") stores one spelling
+    const groups = properties(asset, "crypto-atlas:keyExchangeGroup").flatMap((g) => normalizeGroup(g) ?? []);
+    row.keyExchangeGroups = [...new Set([...row.keyExchangeGroups, ...groups])];
     const trusted = property(asset, "crypto-atlas:chainTrusted");
     if (trusted !== undefined) row.chainTrusted = trusted === "true";
     observations.set(key, row);
