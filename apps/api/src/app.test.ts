@@ -249,3 +249,57 @@ describe("findings through the API", () => {
     ]);
   });
 });
+
+describe("applications and their readiness", () => {
+  const post = (body: unknown) =>
+    app.request("/api/applications", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+
+  it("creates an application, scores it by its weakest server, and audits the creation", async () => {
+    await upload(cbom([probeResult("shop.example.com")], 50)); // TLS 1.3 + post-quantum, but an RSA-2048 key
+    const res = await post({ name: "Shop", endpoints: ["Shop.Example.com:443"] });
+    expect(res.status).toBe(201);
+
+    const { applications } = await (await app.request("/api/applications")).json();
+    expect(applications).toHaveLength(1);
+    expect(applications[0].name).toBe("Shop");
+    expect(applications[0].readiness).toMatchObject({ score: 90, grade: "ready", weakestEndpoint: "shop.example.com:443" });
+    expect(applications[0].readiness.findings.map((f: { rule: string }) => f.rule)).toEqual(["short-rsa-key"]);
+
+    const { rows } = await client.query("select action, outcome from audit_log where action = 'application.create'");
+    expect(rows).toEqual([{ action: "application.create", outcome: "created" }]);
+  });
+
+  it("refuses a second application whose name differs only in case (409)", async () => {
+    await upload(cbom([probeResult("shop.example.com")], 51));
+    await post({ name: "Shop", endpoints: ["shop.example.com:443"] });
+    const again = await post({ name: "shop", endpoints: ["shop.example.com:443"] });
+    expect(again.status).toBe(409);
+    expect(await again.json()).toEqual({ error: "name-taken" });
+  });
+
+  it("refuses a server that was never scanned, and stores nothing (one transaction)", async () => {
+    const res = await post({ name: "Ghost", endpoints: ["ghost.example.com:443"] });
+    expect(res.status).toBe(422);
+    expect(await res.json()).toEqual({ error: "rejected-by-database", rule: "application_endpoints_endpoint_fk" });
+    expect(await count("applications")).toBe(0); // the application row was rolled back with the membership
+  });
+
+  it("refuses a bad request before touching the database", async () => {
+    const res = await post({ name: "", endpoints: [] });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toBe("invalid-application");
+  });
+
+  it("lists every finding across all servers, worst first", async () => {
+    const weak: SensorResult = {
+      ...probeResult("old.example.com"),
+      versions: [{ version: "TLSv1.0", cipherSuites: ["ECDHE-RSA-AES128-SHA"], keyExchangeGroups: ["X25519"] }],
+    };
+    weak.endpoint = { ...weak.endpoint, tlsVersions: ["TLSv1.0"] };
+    await upload(cbom([probeResult("shop.example.com"), weak], 52));
+    const { findings } = await (await app.request("/api/findings")).json();
+    expect(findings[0]).toMatchObject({ endpointId: "old.example.com:443", rule: "weak-tls-version", severity: "high" });
+    expect(findings.map((f: { severity: string }) => f.severity)).toEqual(["high", "medium", "medium", "medium"]);
+  });
+});
+

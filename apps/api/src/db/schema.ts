@@ -19,7 +19,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { AUDIT_OUTCOMES, KEY_TYPES, SENSORS, TLS_VERSIONS, sqlList } from "./allowed-values.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES, KEY_TYPES, SENSORS, TLS_VERSIONS, sqlList } from "./allowed-values.js";
 
 // Timestamps always carry a time zone, so "when" means the same thing on every machine
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -173,13 +173,13 @@ export const auditLog = pgTable(
   {
     id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(), // 1, 2, 3...: order is kept
     at: at("at").notNull().defaultNow(),
-    action: text("action").notNull(), // what was attempted, e.g. "cbom.upload"
+    action: text("action").notNull(), // what was attempted: "cbom.upload" or "application.create"
     outcome: text("outcome").notNull(), // how it ended
     serialNumber: text("serial_number"), // which CBOM, when we got far enough to know
     details: jsonb("details").notNull().default(sql`'{}'::jsonb`), // counts, or the reason it was refused
   },
   (t) => [
-    check("audit_log_action", sql`${t.action} in ('cbom.upload')`),
+    check("audit_log_action", sql.raw(`action in (${sqlList(AUDIT_ACTIONS)})`)),
     check("audit_log_outcome", sql.raw(`outcome in (${sqlList(AUDIT_OUTCOMES)})`)),
     check("audit_log_serial_number_length", sql`${t.serialNumber} is null or char_length(${t.serialNumber}) <= 100`),
     check("audit_log_details_size", sql`octet_length(${t.details}::text) <= 2000`), // a reason, not a dump
