@@ -11,7 +11,7 @@ let app: ReturnType<typeof createApp>;
 beforeAll(async () => {
   const opened = await openDatabase(); // real PostgreSQL in memory, all migrations applied
   client = opened.client;
-  app = createApp(opened.db);
+  app = createApp(opened.db, { now: () => new Date("2026-12-03T00:00:00Z") }); // a fixed "today"
 });
 afterAll(async () => {
   await client.close();
@@ -229,5 +229,23 @@ describe("GET /api/endpoints (correlation through the API)", () => {
 
   it("answers 404 for a server it has never seen", async () => {
     expect((await app.request("/api/endpoints/nowhere.example.com:443")).status).toBe(404);
+  });
+});
+
+describe("findings through the API", () => {
+  it("attaches the policy engine's findings to each server", async () => {
+    // TLS 1.0 accepted, classical key exchange only, an RSA-2048 certificate
+    const weak: SensorResult = {
+      ...probeResult("old.example.com"),
+      versions: [{ version: "TLSv1.0", cipherSuites: ["ECDHE-RSA-AES128-SHA"], keyExchangeGroups: ["X25519"] }],
+    };
+    weak.endpoint = { ...weak.endpoint, tlsVersions: ["TLSv1.0"] };
+    await upload(cbom([weak], 40));
+    const server = await (await app.request("/api/endpoints/old.example.com:443")).json();
+    expect(server.findings.map((f: { rule: string }) => f.rule)).toEqual([
+      "weak-tls-version",
+      "short-rsa-key",
+      "no-post-quantum-key-exchange",
+    ]);
   });
 });
