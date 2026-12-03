@@ -6,3 +6,4 @@ export * from "./correlate.js";
 export * from "./policy.js";
 export * from "./readiness.js";
 export * from "./applications.js";
+export * from "./legacy.js";
