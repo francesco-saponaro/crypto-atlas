@@ -6,3 +6,4 @@ export * from "./fingerprint.js";
 export * from "./scope.js";
 export * from "./cyclonedx.js";
 export * from "./key-exchange.js";
+export * from "./application.js";
