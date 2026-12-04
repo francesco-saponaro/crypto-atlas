@@ -252,10 +252,10 @@ body { background: var(--frame); }
 .cell { height: 22px; display: grid; place-items: center; border-radius: 4px; font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--faint); background: var(--raised); }
 .cell.on { background: var(--accent-pale); color: #0e4d5c; font-weight: 500; }
 .cell.weak { background: var(--negative-pale); color: #8c1b20; font-weight: 500; }
-.cell.partial { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M-1 6 6 -1' stroke='%23131416' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E"); }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: var(--fs-small); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .cell { width: 18px; height: 12px; }
+.cell.partial { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M-1 6 6 -1' stroke='%23131416' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.legend { display: flex; gap: 8px 24px; flex-wrap: wrap; color: var(--text); font-size: 13px; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend .cell { width: 34px; flex: none; }
 
 /* the tables */
 .inv td { vertical-align: top; }
@@ -317,3 +317,138 @@ tr.evidence > td { padding: 4px 12px 20px 32px; background: var(--surface); }
   .evidence-grid { grid-template-columns: minmax(0, 1fr); }
   .fresh .long { display: none; }
 }
+
+/* ======================================================================
+   Findings, certificate and application pages
+   ====================================================================== */
+/* links inside tables and text: the ink, underlined on hover, so data stays the only colour */
+.inv a, .note a, .state a, .sub a, .crumbs a, .facts a { text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 3px; transition: text-decoration-color var(--t-hover) ease; }
+.inv a:hover, .note a:hover, .state a:hover, .sub a:hover, .crumbs a:hover { text-decoration-color: currentColor; }
+.crumbs a { color: var(--muted); }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 500; }
+.segmented .count { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.sub.wrap, .wrap { white-space: normal; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+h2 { font-size: var(--fs-section); font-weight: 600; margin-bottom: 8px; }
+.note { color: var(--muted); }
+section + section { margin-top: 32px; }
+.state h1 { margin-bottom: 6px; }
+.state p { color: var(--muted); }
+
+/* certificate page: main column + a details card */
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); align-items: start; }
+.detail-main section .note { margin: -4px 0 12px; }
+.facts { padding: var(--card-pad); }
+.facts dl { display: grid; gap: 4px; margin-top: 4px; }
+.facts dt { color: var(--muted); font-size: var(--fs-small); margin-top: 10px; }
+.facts dd { margin: 0; }
+.facts .note { margin-top: 16px; font-size: var(--fs-small); }
+.fp-full { overflow-wrap: anywhere; font-size: 12px; line-height: 1.6; }
+.finding-list .sub { display: block; margin-top: 2px; color: var(--muted); }
+
+/* one application: four figures in a row */
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi-row .kpi { display: grid; gap: 6px; padding: 16px var(--card-pad); }
+.kpi-row .kpi + .kpi { border-left: 1px solid var(--border); }
+.kpi-row .kpi-value { margin-top: 0; }
+.kpi-delta { color: var(--muted); font-size: var(--fs-small); }
+
+@media (max-width: 1024px) {
+  .detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar .segmented { width: 100%; }
+  .toolbar .segmented button { flex: 1; }
+}
+/* the foundation calls a bordered box a .panel; these pages say .card */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); min-width: 0; }
+
+.kpi-row .kpi + .kpi { border-left: 1px solid var(--border); }
+@media (max-width: 720px) {
+  .crumbs > span:nth-child(-n + 2) { display: none; } /* "Lab scope /" folds away on a phone */
+}
+
+
+/* ======================================================================
+   The plain-words redesign (4 Dec): status in words, problems grouped by kind,
+   one page per server, applications as one verdict each
+   ====================================================================== */
+/* whole rows are links: the row lights up, the server name is the real link for the keyboard */
+.rows-link tbody tr { cursor: pointer; }
+.rows-link tbody tr:hover { background: var(--raised); }
+.row-title { font-weight: 500; }
+.rows-link .row-title { text-decoration: none; }
+.rows-link tr:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
+.inv td .pill + .sub { margin-top: 4px; }
+
+/* TLS versions as words: outdated ones in red, "*" for one scanner only */
+.versions { display: inline-flex; gap: 10px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.version.outdated { color: var(--negative); }
+.version sup { color: var(--muted); font-weight: 400; margin-left: 1px; font-size: 11px; line-height: 0; vertical-align: 0.5em; }
+.yes { color: var(--accent); font-weight: 500; }
+.no { color: var(--muted); }
+.warn-ink { color: var(--warning); }
+
+/* a problem: severity, title, then why / what to do / where, in that order */
+.problem-list { display: grid; gap: 12px; }
+.problem { padding: 16px var(--card-pad); }
+.problem header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.problem h3 { font-size: var(--fs-section); font-weight: 600; }
+.problem-count { margin-left: auto; color: var(--muted); }
+.problem dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; margin-top: 12px; max-width: 110ch; }
+.problem dt { color: var(--muted); }
+.problem dd { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--raised); color: var(--text); font-size: 13px; transition: background var(--t-hover) ease; }
+.chip:hover { background: var(--active); }
+
+/* a server's page */
+section { margin-top: 32px; }
+section > h2 { margin-bottom: 12px; }
+.facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.facts-grid dt { color: var(--muted); margin-bottom: 4px; }
+.facts-grid dd { margin: 0; }
+.facts-grid .sub { display: block; margin-top: 4px; color: var(--muted); }
+.callout { margin: 12px 0 16px; padding: 12px 16px; border-radius: var(--radius-card); background: var(--pill-warning-bg); color: var(--text); max-width: 90ch; }
+.callout b { font-weight: 600; }
+.callout.agree { background: var(--raised); }
+
+/* applications: one verdict per card, the reason under it */
+.how { margin-bottom: 16px; padding: 12px 16px; border-radius: var(--radius-card); background: var(--raised); max-width: 90ch; }
+.how summary { cursor: pointer; font-weight: 500; }
+.how p { margin-top: 8px; }
+.how b { font-weight: 600; }
+.app-card { display: grid; grid-template-columns: minmax(0, 1.2fr) 220px minmax(0, 2fr); grid-template-areas: "name verdict why" "name meter why"; column-gap: 32px; row-gap: 8px; align-items: center; padding: 20px var(--card-pad); transition: background var(--t-hover) ease, border-color var(--t-hover) ease; }
+.app-card:hover { background: var(--raised); border-color: var(--control); }
+.app-name { grid-area: name; min-width: 0; }
+.app-name b { font-weight: 600; font-size: var(--fs-section); }
+.app-name .sub { display: block; margin-top: 4px; color: var(--muted); }
+.app-verdict { grid-area: verdict; display: flex; align-items: center; gap: 12px; }
+.app-card .meter { grid-area: meter; }
+.app-why { grid-area: why; color: var(--muted); }
+.app-why .sum, .verdict-why .sum { display: block; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+.pill.big { height: 28px; padding: 0 12px; font-size: 14px; }
+.score { font-size: var(--fs-kpi); font-weight: 500; line-height: 1; }
+.score small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.verdict-panel { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--gap); align-items: center; padding: 20px var(--card-pad); border-radius: var(--radius-card); background: var(--raised); }
+.verdict-main { display: grid; gap: 12px; justify-items: start; }
+.verdict-main .score { font-size: 44px; }
+.verdict-why h2 { margin-bottom: 4px; }
+.verdict-why p + p { margin-top: 6px; }
+.verdict-why b { font-weight: 500; }
+
+@media (max-width: 1024px) {
+  .app-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name verdict" "meter meter" "why why"; }
+  .facts-grid { grid-template-columns: minmax(0, 1fr); }
+  .verdict-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .problem dl { grid-template-columns: minmax(0, 1fr); }
+  .problem dt { margin-top: 6px; }
+  .problem-count { margin-left: 0; width: 100%; }
+}
+.meter { height: 6px; border-radius: 3px; background: var(--active); overflow: hidden; }
+.meter-fill { display: block; height: 100%; background: var(--positive); }
+.meter-fill.at-risk { background: #b45309; }
+.meter-fill.not-ready { background: var(--negative); }

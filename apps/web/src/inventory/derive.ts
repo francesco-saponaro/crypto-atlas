@@ -141,3 +141,68 @@ export function matches(haystack: string[], query: string): boolean {
   const text = haystack.join(" ").toLowerCase();
   return words.every((w) => text.includes(w));
 }
+
+// ── plain summaries for the servers list and the server page ─────────────────
+export interface TlsSummary {
+  accepted: string[]; // "1.0", "1.1", "1.2"...
+  outdated: string[]; // the accepted ones that are retired
+  disputed: { version: string; seenBy: string[] }[]; // accepted, but not every scanner saw it
+}
+
+export function tlsSummary(server: Server): TlsSummary {
+  const cells = tlsCells(server).filter((c) => c.accepted);
+  return {
+    accepted: cells.map((c) => c.label),
+    outdated: cells.filter((c) => c.weak).map((c) => c.label),
+    disputed: cells.filter((c) => c.partial).map((c) => ({ version: c.label, seenBy: c.seenBy })),
+  };
+}
+
+const list = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items.at(-1)}` : items[0] ?? "");
+
+// "The TLS probe saw TLS 1.0 and 1.2 accepted; Nmap didn't." Null when the scanners agree.
+export function disagreementSentence(server: Server): string | null {
+  const { disputed } = tlsSummary(server);
+  if (disputed.length === 0) return null;
+  const sensors = server.reports.map((r) => r.sensor);
+  const bySeer = new Map<string, string[]>();
+  for (const d of disputed) {
+    const key = d.seenBy.join(",");
+    bySeer.set(key, [...(bySeer.get(key) ?? []), `TLS ${d.version}`]);
+  }
+  return (
+    [...bySeer]
+      .map(([seers, versions]) => {
+        const saw = seers.split(",");
+        const missed = sensors.filter((s) => !saw.includes(s));
+        const them = versions.length === 1 ? "it" : "them";
+        return `${startOfSentence(list(saw.map(sensorName)))} found that this server accepts ${list(versions)}. ${startOfSentence(list(missed.map(sensorName)))} didn't report ${them}`;
+      })
+      .join(". ") + "."
+  );
+}
+
+// "TLS probe" reads better as "The TLS probe" at the start of a sentence; "Nmap" is a name
+const startOfSentence = (scanners: string) => (scanners.startsWith("TLS probe") ? `The ${scanners}` : scanners);
+
+// Which scanners have results for this server. A scanner that ran (it has results for other servers) but has nothing
+// for this one is "missing", with the date it last ran, so the page can say so instead of leaving a silent gap.
+export interface ScannedBy {
+  words: string; // "TLS probe and Nmap" / "TLS probe only"
+  missing: { sensor: string; lastScan: string }[];
+}
+export function scannedBy(server: Server, all: Server[]): ScannedBy {
+  const lastScan = new Map<string, string>(); // every scanner that ran, and its latest scan
+  for (const s of all) for (const r of s.reports) if ((lastScan.get(r.sensor) ?? "") < r.scannedAt) lastScan.set(r.sensor, r.scannedAt);
+  const order = (a: string, b: string) => Object.keys(SENSOR_NAMES).indexOf(a) - Object.keys(SENSOR_NAMES).indexOf(b);
+  const has = [...new Set(server.reports.map((r) => r.sensor))].sort(order);
+  const missing = [...lastScan].filter(([sensor]) => !has.includes(sensor)).map(([sensor, at]) => ({ sensor, lastScan: at }));
+  const names = has.map(sensorName);
+  return { words: missing.length === 0 ? list(names) : `${list(names)} only`, missing };
+}
+
+export const isPostQuantum = (group: string) => /MLKEM/i.test(group);
+export const quantumSafe = (server: Server) => server.keyExchangeGroups.some((g) => isPostQuantum(g.value));
+
+// The certificate the server itself presents (the first in its chain)
+export const leafCertificate = (server: Server) => server.certificates[0] ?? null;

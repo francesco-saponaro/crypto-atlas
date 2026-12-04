@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certificatesFrom, expiryWords, matches, reportsBySensor, subjectName, summarise, tlsCells } from "./derive";
+import { certificatesFrom, disagreementSentence, scannedBy, expiryWords, matches, quantumSafe, reportsBySensor, subjectName, summarise, tlsCells, tlsSummary } from "./derive";
 import { ecc256, pq } from "./fixtures.test-helper";
 
 describe("tlsCells: the TLS strip", () => {
@@ -62,5 +62,44 @@ describe("small helpers", () => {
   it("matches every word typed, in any field, ignoring case", () => {
     expect(matches(["ecc256.badssl.com:443", "secp256r1"], "ECC256 secp")).toBe(true);
     expect(matches(["ecc256.badssl.com:443"], "ecc256 mlkem")).toBe(false);
+  });
+});
+
+describe("plain summaries", () => {
+  it("lists the accepted TLS versions, the outdated ones, and the ones only one scanner saw", () => {
+    expect(tlsSummary(ecc256)).toEqual({
+      accepted: ["1.0", "1.1", "1.2"],
+      outdated: ["1.0", "1.1"],
+      disputed: [
+        { version: "1.0", seenBy: ["tls-probe"] },
+        { version: "1.2", seenBy: ["tls-probe"] },
+      ],
+    });
+  });
+
+  it("says in one sentence where the scanners disagree (the real ecc256 case)", () => {
+    expect(disagreementSentence(ecc256)).toBe("The TLS probe found that this server accepts TLS 1.0 and TLS 1.2. Nmap didn't report them.");
+    expect(disagreementSentence(pq)).toBeNull();
+  });
+
+  it("knows which servers are protected against quantum computers", () => {
+    expect(quantumSafe(pq)).toBe(true);
+    expect(quantumSafe(ecc256)).toBe(false);
+  });
+});
+
+describe("scannedBy: which scanners have results for a server", () => {
+  // like rsa2048 and expired on 1 Dec: Nmap ran, but returned no TLS results for them
+  const probeOnly = { ...pq, id: "rsa2048.badssl.com:443", reports: pq.reports.filter((r) => r.sensor === "tls-probe") };
+
+  it("names both scanners when both have results", () => {
+    expect(scannedBy(ecc256, [ecc256, probeOnly])).toEqual({ words: "TLS probe and Nmap", missing: [] });
+  });
+
+  it("says which scanner has nothing, and when that scanner last ran on the other servers", () => {
+    expect(scannedBy(probeOnly, [ecc256, probeOnly])).toEqual({
+      words: "TLS probe only",
+      missing: [{ sensor: "nmap", lastScan: "2026-12-01T15:28:35.000Z" }],
+    });
   });
 });
