@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.993 scan initiated Fri Dec  4 11:30:08 2026 as: &quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -Pn -sT -sV -&#45;script ssl-enum-ciphers,vulners -p 443 -oX runs/2026-12-04-nmap/self-signed.badssl.com_443.xml self-signed.badssl.com -->
+<nmaprun scanner="nmap" args="&quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -Pn -sT -sV -&#45;script ssl-enum-ciphers,vulners -p 443 -oX runs/2026-12-04-nmap/self-signed.badssl.com_443.xml self-signed.badssl.com" start="1796380208" startstr="Fri Dec  4 11:30:08 2026" version="7.993" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1" services="443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796380208" endtime="1796380210"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="104.154.89.105" addrtype="ipv4"/>
+<hostnames>
+<hostname name="self-signed.badssl.com" type="user"/>
+<hostname name="105.89.154.104.bc.googleusercontent.com" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="443"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="https" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1796380211" timestr="Fri Dec  4 11:30:11 2026" summary="Nmap done at Fri Dec  4 11:30:11 2026; 1 IP address (1 host up) scanned in 2.82 seconds" elapsed="2.82" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

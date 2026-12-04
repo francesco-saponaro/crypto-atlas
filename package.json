@@ -19,9 +19,11 @@
     "prepare": "simple-git-hooks",
     "scan": "tsx packages/sensors/src/cli/scan.ts",
     "nmap": "tsx packages/sensors/src/cli/nmap-scan.ts",
+    "scan:all": "pnpm scan && pnpm nmap",
     "api": "tsx apps/api/src/server.ts",
     "seed": "tsx apps/api/src/cli/seed.ts",
-    "web": "pnpm --filter @crypto-atlas/web dev"
+    "web": "pnpm --filter @crypto-atlas/web dev",
+    "demo": "pnpm install --frozen-lockfile && tsx apps/api/src/cli/demo.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,0 +1,1507 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4d270101-08ff-485e-b155-dae951c9884e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T10:28:56.042Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "crypto-atlas",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:sha256WithRSAEncryption",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+      "name": "CN=*.badssl.com",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=*.badssl.com",
+          "notValidAfter": "2027-03-01T20:02:52.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+      "name": "C=US\nO=Let's Encrypt\nCN=YR2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Let's Encrypt\nCN=YR2",
+          "notValidAfter": "2028-09-02T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 4096
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+      "name": "C=US\nO=ISRG\nCN=Root YR",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=ISRG\nCN=Root YR",
+          "notValidAfter": "2032-09-02T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 4096
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+      "name": "C=US\nO=Internet Security Research Group\nCN=ISRG Root X1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Internet Security Research Group\nCN=ISRG Root X1",
+          "notValidAfter": "2035-06-04T11:04:38.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:tls-v1-0.badssl.com:1010:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at tls-v1-0.badssl.com:1010 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "tls-v1-0.badssl.com:1010"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:tls-v1-1.badssl.com:1011:TLSv1.1:tls-probe",
+      "name": "TLSv1.1 at tls-v1-1.badssl.com:1011 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "tls-v1-1.badssl.com:1011"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:tls-v1-2.badssl.com:1012:TLSv1.2:tls-probe",
+      "name": "TLSv1.2 at tls-v1-2.badssl.com:1012 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "tls-v1-2.badssl.com:1012"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+      "name": "OU=Domain Control Validated\nOU=PositiveSSL Wildcard\nCN=*.badssl.com",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "OU=Domain Control Validated\nOU=PositiveSSL Wildcard\nCN=*.badssl.com",
+          "notValidAfter": "2015-04-12T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:sha384WithRSAEncryption",
+      "name": "sha384WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+      "name": "C=GB\nST=Greater Manchester\nL=Salford\nO=COMODO CA Limited\nCN=COMODO RSA Domain Validation Secure Server CA",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=GB\nST=Greater Manchester\nL=Salford\nO=COMODO CA Limited\nCN=COMODO RSA Domain Validation Secure Server CA",
+          "notValidAfter": "2029-02-11T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:sha384WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da",
+      "name": "RSA-4096 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 4096
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da",
+      "name": "C=GB\nST=Greater Manchester\nL=Salford\nO=COMODO CA Limited\nCN=COMODO RSA Certification Authority",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=GB\nST=Greater Manchester\nL=Salford\nO=COMODO CA Limited\nCN=COMODO RSA Certification Authority",
+          "notValidAfter": "2020-05-30T10:48:38.000Z",
+          "signatureAlgorithmRef": "algorithm:sha384WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:expired.badssl.com:443:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at expired.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "expired.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:expired.badssl.com:443:TLSv1.1:tls-probe",
+      "name": "TLSv1.1 at expired.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "expired.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:expired.badssl.com:443:TLSv1.2:tls-probe",
+      "name": "TLSv1.2 at expired.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "expired.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3",
+      "name": "C=US\nST=California\nL=San Francisco\nO=BadSSL\nCN=*.badssl.com",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nST=California\nL=San Francisco\nO=BadSSL\nCN=*.badssl.com",
+          "notValidAfter": "2028-11-30T21:01:42.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:self-signed.badssl.com:443:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at self-signed.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "self-signed.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:self-signed.badssl.com:443:TLSv1.1:tls-probe",
+      "name": "TLSv1.1 at self-signed.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "self-signed.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:self-signed.badssl.com:443:TLSv1.2:tls-probe",
+      "name": "TLSv1.2 at self-signed.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "self-signed.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "false"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:rsa2048.badssl.com:443:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at rsa2048.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "rsa2048.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ecdsa-with-SHA384",
+      "name": "ecdsa-with-SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+      "name": "EC-256 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+      "name": "CN=*.badssl.com",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=*.badssl.com",
+          "notValidAfter": "2027-03-01T20:02:42.000Z",
+          "signatureAlgorithmRef": "algorithm:ecdsa-with-SHA384",
+          "subjectPublicKeyRef": "public-key:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+      "name": "EC-384 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+      "name": "C=US\nO=Let's Encrypt\nCN=YE1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Let's Encrypt\nCN=YE1",
+          "notValidAfter": "2028-09-02T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:ecdsa-with-SHA384",
+          "subjectPublicKeyRef": "public-key:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+      "name": "EC-384 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+      "name": "C=US\nO=ISRG\nCN=Root YE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=ISRG\nCN=Root YE",
+          "notValidAfter": "2032-09-02T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:ecdsa-with-SHA384",
+          "subjectPublicKeyRef": "public-key:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+      "name": "EC-384 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+      "name": "C=US\nO=Internet Security Research Group\nCN=ISRG Root X2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Internet Security Research Group\nCN=ISRG Root X2",
+          "notValidAfter": "2032-09-02T23:59:59.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:ecc256.badssl.com:443:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at ecc256.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "ecc256.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:ecc256.badssl.com:443:TLSv1.1:tls-probe",
+      "name": "TLSv1.1 at ecc256.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "ecc256.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:ecc256.badssl.com:443:TLSv1.2:tls-probe",
+      "name": "TLSv1.2 at ecc256.badssl.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "ecc256.badssl.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ecdsa-with-SHA256",
+      "name": "ecdsa-with-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+      "name": "EC-256 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+      "name": "CN=pq.cloudflareresearch.com",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=pq.cloudflareresearch.com",
+          "notValidAfter": "2027-02-20T14:18:21.000Z",
+          "signatureAlgorithmRef": "algorithm:ecdsa-with-SHA256",
+          "subjectPublicKeyRef": "public-key:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "name": "EC-256 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "name": "C=US\nO=Google Trust Services\nCN=WE1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Google Trust Services\nCN=WE1",
+          "notValidAfter": "2029-02-20T14:00:00.000Z",
+          "signatureAlgorithmRef": "algorithm:ecdsa-with-SHA384",
+          "subjectPublicKeyRef": "public-key:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "public-key:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "name": "EC-384 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 384
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:keyType",
+          "value": "EC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "name": "C=US\nO=Google Trust Services LLC\nCN=GTS Root R4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "C=US\nO=Google Trust Services LLC\nCN=GTS Root R4",
+          "notValidAfter": "2028-01-28T00:00:42.000Z",
+          "signatureAlgorithmRef": "algorithm:sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "public-key:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.0:tls-probe",
+      "name": "TLSv1.0 at pq.cloudflareresearch.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "pq.cloudflareresearch.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.1:tls-probe",
+      "name": "TLSv1.1 at pq.cloudflareresearch.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "pq.cloudflareresearch.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.2:tls-probe",
+      "name": "TLSv1.2 at pq.cloudflareresearch.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "pq.cloudflareresearch.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.3:tls-probe",
+      "name": "TLSv1.3 at pq.cloudflareresearch.com:443 (tls-probe)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-atlas:endpoint",
+          "value": "pq.cloudflareresearch.com:443"
+        },
+        {
+          "name": "crypto-atlas:sensor",
+          "value": "tls-probe"
+        },
+        {
+          "name": "crypto-atlas:chainTrusted",
+          "value": "true"
+        },
+        {
+          "name": "crypto-atlas:keyExchangeGroup",
+          "value": "X25519MLKEM768"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138"
+      ]
+    },
+    {
+      "ref": "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47"
+      ]
+    },
+    {
+      "ref": "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
+      ]
+    },
+    {
+      "ref": "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "protocol:tls-v1-0.badssl.com:1010:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+        "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+        "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "protocol:tls-v1-1.badssl.com:1011:TLSv1.1:tls-probe",
+      "dependsOn": [
+        "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+        "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+        "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "protocol:tls-v1-2.badssl.com:1012:TLSv1.2:tls-probe",
+      "dependsOn": [
+        "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+        "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+        "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "certificate:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f"
+      ]
+    },
+    {
+      "ref": "certificate:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+      "dependsOn": [
+        "algorithm:sha384WithRSAEncryption",
+        "public-key:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0"
+      ]
+    },
+    {
+      "ref": "certificate:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da",
+      "dependsOn": [
+        "algorithm:sha384WithRSAEncryption",
+        "public-key:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da"
+      ]
+    },
+    {
+      "ref": "protocol:expired.badssl.com:443:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+        "certificate:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+        "certificate:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da"
+      ]
+    },
+    {
+      "ref": "protocol:expired.badssl.com:443:TLSv1.1:tls-probe",
+      "dependsOn": [
+        "certificate:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+        "certificate:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+        "certificate:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da"
+      ]
+    },
+    {
+      "ref": "protocol:expired.badssl.com:443:TLSv1.2:tls-probe",
+      "dependsOn": [
+        "certificate:ba105ce02bac76888ecee47cd4eb7941653e9ac993b61b2eb3dcc82014d21b4f",
+        "certificate:02ab57e4e67a0cb48dd2ff34830e8ac40f4476fb08ca6be3f5cd846f646840f0",
+        "certificate:4f32d5dc00f715250abcc486511e37f501a899deb3bf7ea8adbbd3aef1c412da"
+      ]
+    },
+    {
+      "ref": "certificate:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3"
+      ]
+    },
+    {
+      "ref": "protocol:self-signed.badssl.com:443:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3"
+      ]
+    },
+    {
+      "ref": "protocol:self-signed.badssl.com:443:TLSv1.1:tls-probe",
+      "dependsOn": [
+        "certificate:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3"
+      ]
+    },
+    {
+      "ref": "protocol:self-signed.badssl.com:443:TLSv1.2:tls-probe",
+      "dependsOn": [
+        "certificate:113f133225a0477b3534099e0071fe987b848204beb6051d0f0250ccfa562ef3"
+      ]
+    },
+    {
+      "ref": "protocol:rsa2048.badssl.com:443:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:8deab52f11b0c14fbb23e1691adb30d6ed63c0fec5071c903b92c99fe4ad7138",
+        "certificate:238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47",
+        "certificate:072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "certificate:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+      "dependsOn": [
+        "algorithm:ecdsa-with-SHA384",
+        "public-key:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc"
+      ]
+    },
+    {
+      "ref": "certificate:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+      "dependsOn": [
+        "algorithm:ecdsa-with-SHA384",
+        "public-key:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07"
+      ]
+    },
+    {
+      "ref": "certificate:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+      "dependsOn": [
+        "algorithm:ecdsa-with-SHA384",
+        "public-key:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0"
+      ]
+    },
+    {
+      "ref": "certificate:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6"
+      ]
+    },
+    {
+      "ref": "protocol:ecc256.badssl.com:443:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+        "certificate:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+        "certificate:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+        "certificate:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "protocol:ecc256.badssl.com:443:TLSv1.1:tls-probe",
+      "dependsOn": [
+        "certificate:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+        "certificate:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+        "certificate:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+        "certificate:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "protocol:ecc256.badssl.com:443:TLSv1.2:tls-probe",
+      "dependsOn": [
+        "certificate:586af812f0c18715d1cd5975c265c690b758e764ead25921d90fb360ad4a88fc",
+        "certificate:a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+        "certificate:0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+        "certificate:ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+        "certificate:96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      ]
+    },
+    {
+      "ref": "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+      "dependsOn": [
+        "algorithm:ecdsa-with-SHA256",
+        "public-key:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf"
+      ]
+    },
+    {
+      "ref": "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "dependsOn": [
+        "algorithm:ecdsa-with-SHA384",
+        "public-key:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96"
+      ]
+    },
+    {
+      "ref": "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "dependsOn": [
+        "algorithm:sha256WithRSAEncryption",
+        "public-key:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ]
+    },
+    {
+      "ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.0:tls-probe",
+      "dependsOn": [
+        "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+        "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ]
+    },
+    {
+      "ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.1:tls-probe",
+      "dependsOn": [
+        "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+        "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ]
+    },
+    {
+      "ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.2:tls-probe",
+      "dependsOn": [
+        "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+        "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ]
+    },
+    {
+      "ref": "protocol:pq.cloudflareresearch.com:443:TLSv1.3:tls-probe",
+      "dependsOn": [
+        "certificate:f83cca5c6b0c9c40a54c54dd0ac4af2c72ad52efc067f6d08d134c0a491ca2bf",
+        "certificate:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "certificate:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ]
+    }
+  ]
+}
