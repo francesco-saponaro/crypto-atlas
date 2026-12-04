@@ -1,14 +1,39 @@
 // Talks to the API. Types come from the API package itself (type-only: nothing of the server is bundled),
 // so if the API's response changes shape, this app fails to typecheck instead of failing in the browser.
-import type { CorrelatedEndpoint, Finding } from "@crypto-atlas/api";
+import { useCallback, useEffect, useState } from "react";
+import type { ApplicationReadiness, ApplicationRow, CorrelatedEndpoint, Finding } from "@crypto-atlas/api";
 
 export type Server = CorrelatedEndpoint & { findings: Finding[] };
-export type { Evidence, Finding } from "@crypto-atlas/api";
+export type Application = ApplicationRow & { readiness: ApplicationReadiness };
+export type { Evidence, Finding, LocatedFinding } from "@crypto-atlas/api";
+
+export async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(path, signal ? { signal } : {});
+  if (!res.ok) throw new Error(`The API answered ${res.status}`);
+  return (await res.json()) as T;
+}
+
+export type Loaded<T> = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: T };
+
+// Loads one API path for a page, with a reload for the Retry button
+export function useApi<T>(path: string): [Loaded<T>, () => void] {
+  const [loaded, setLoaded] = useState<Loaded<T>>({ state: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoaded({ state: "loading" });
+    fetchJson<T>(path, controller.signal)
+      .then((data) => setLoaded({ state: "ready", data }))
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) setLoaded({ state: "error", message: error instanceof Error ? error.message : "Unknown error" });
+      });
+    return () => controller.abort();
+  }, [path, attempt]);
+  return [loaded, useCallback(() => setAttempt((n) => n + 1), [])];
+}
 
 export async function fetchServers(signal?: AbortSignal): Promise<Server[]> {
-  const res = await fetch("/api/endpoints", signal ? { signal } : {});
-  if (!res.ok) throw new Error(`The API answered ${res.status}`);
-  return ((await res.json()) as { endpoints: Server[] }).endpoints;
+  return (await fetchJson<{ endpoints: Server[] }>("/api/endpoints", signal)).endpoints;
 }
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // the API's own limit, checked here first to save a round trip

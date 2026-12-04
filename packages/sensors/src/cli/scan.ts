@@ -1,7 +1,10 @@
 // The real run: `pnpm scan` probes every target in scope.json and writes one CBOM to runs/.
+// `pnpm scan host:port` probes just that server, and only if it is in scope.json: anything else is refused before
+// a connection is opened.
 // It only runs when someone types the command; CI never touches the internet.
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { pickTargets } from "../pick-targets.js";
 import { loadScope } from "../scope-check.js";
 import { RateLimiter } from "../rate-limiter.js";
 import { fromProbe, probeEndpoint, type ProbeResult } from "../tls-probe.js";
@@ -14,13 +17,15 @@ const say = (line: string): void => {
 
 async function main(): Promise<void> {
   const scope = loadScope(JSON.parse(readFileSync("scope.json", "utf8"))); // checked by zod: a broken file stops here
+  const named = process.argv.slice(2); // pnpm scan [host:port ...]
+  const targets = pickTargets(scope, named); // refuses anything not in scope.json, before any connection
   const limiter = new RateLimiter(250); // ONE limiter shared by every target, so the gap holds across the whole scan
 
-  say(`Scanning ${scope.targets.length} targets from scope.json\n`);
+  say(`Scanning ${targets.length} ${targets.length === 1 ? "target" : "targets"} from scope.json\n`);
   const results: ProbeResult[] = [];
 
   // One target after another, never in parallel
-  for (const target of scope.targets) {
+  for (const target of targets) {
     const id = `${target.host}:${target.port}`;
     try {
       const result = await probeEndpoint(target.host, target.port, { scope, rateLimiter: limiter });
@@ -42,9 +47,11 @@ async function main(): Promise<void> {
   const timestamp = new Date().toISOString();
   const cbom = toCbom(results.map(fromProbe), { serialNumber: `urn:uuid:${randomUUID()}`, timestamp });
   mkdirSync("runs", { recursive: true });
-  const file = `runs/${timestamp.slice(0, 10)}-probe.cbom.json`;
+  // A scan of chosen servers gets its own file name, so it never overwrites the day's full scan
+  const only = named.length ? `-${targets.map((t) => `${t.host}_${t.port}`).join("+")}` : "";
+  const file = `runs/${timestamp.slice(0, 10)}-probe${only}.cbom.json`;
   writeFileSync(file, `${JSON.stringify(cbom, null, 2)}\n`);
-  say(`${results.length} of ${scope.targets.length} targets probed. CBOM written to ${file}`);
+  say(`${results.length} of ${targets.length} targets probed. CBOM written to ${file}`);
 }
 
 main().catch((error: unknown) => {

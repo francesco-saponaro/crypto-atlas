@@ -8,3 +8,4 @@ export * from "./to-cbom.js";
 export * from "./nmap-args.js";
 export * from "./nmap-parser.js";
 export * from "./sensor-result.js";
+export * from "./pick-targets.js";
